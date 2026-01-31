@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>САНТЕХНИКА - Контакты</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Дополнительные стили для страницы контактов */
+        .contacts-page {
+            padding: 80px 0;
+        }
+        
+        .contacts-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .contact-info {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary-blue);
+        }
+        
+        .contact-info h2 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+        
+        .contact-details p {
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        
+        .contact-form {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form h2 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-blue);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-status {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .form-status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .form-status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        .map-section {
+            margin-top: 60px;
+        }
+        
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 450px;
+            margin-top: 20px;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .telegram-section {
+            margin-top: 80px;
+        }
+        
+        .telegram-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid #0088cc;
+            margin-top: 30px;
+        }
+        
+        .telegram-card i {
+            font-size: 60px;
+            color: #0088cc;
+            margin-bottom: 20px;
+        }
+        
+        .telegram-card h3 {
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+        
+        .telegram-card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-method {
+            background-color: var(--light-blue);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .contact-method i {
+            font-size: 30px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        .contact-method h4 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-faucet"></i>
+                </div>
+                <div class="logo-text">САНТЕХНИКА</div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="portfolio.html">Портфолио</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html" class="active">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="phone">
+                <div class="phone-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div>+7 (915) 901-38-01</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Контакты</h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Главная</a>
+                    <span>/</span>
+                    <span>Контакты</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Page Content -->
+        <section class="contacts-page">
+            <div class="container">
+                <div class="contacts-content">
+                    <div class="contact-info">
+                        <h2>Наши контакты</h2>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Адрес магазина</h3>
+                                <p><strong>г. Кострома, Магистральная улица, дом 43, 156011</strong></p>
+                                <p>Вход с главного фасада, 1-й этаж</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Телефон для связи</h3>
+                                <p><strong>+7 (915) 901-38-01</strong></p>
+                                <p>Звоните в рабочее время</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Электронная почта</h3>
+                                <p><strong>info@santehnika-kostroma.ru</strong> - общие вопросы</p>
+                                <p><strong>slavalaguska@gmail.com</strong> - для писем</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Режим работы</h3>
+                                <p><strong>Понедельник - Пятница:</strong> 9:00 - 18:00</p>
+                                <p><strong>Суббота:</strong> 9:00 - 17:00</p>
+                                <p><strong>Воскресенье:</strong> 10:00 - 16:00</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>О магазине</h3>
+                                <p>Работаем с 2006 года</p>
+                                <p>Более 4000 позиций сантехники в наличии</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2>Обратная связь</h2>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <i class="fas fa-phone-alt"></i>
+                                <h4>Позвонить</h4>
+                                <p><strong>+7 (915) 901-38-01</strong></p>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <h4>Написать на почту</h4>
+                                <p><strong>slavalaguska@gmail.com</strong></p>
+                            </div>
+                            
+                            <div class="contact-method">
+                                <i class="fab fa-telegram"></i>
+                                <h4>Телеграм</h4>
+                                <p><strong>@santehnika_kostroma</strong></p>
+                            </div>
+                        </div>
+                        
+                        <p style="margin-top: 30px; color: var(--text-light); text-align: center;">
+                            Выберите удобный способ связи с нами
+                        </p>
+                        
+                        <a href="tel:+79159013801" class="btn btn-blue" style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 20px; text-align: center;">
+                            <i class="fas fa-phone-alt"></i> Позвонить сейчас
+                        </a>
+                        
+                        <a href="mailto:slavalaguska@gmail.com?subject=Вопрос от клиента САНТЕХНИКА&body=Здравствуйте! Меня зовут [ваше имя]. Мой телефон: [ваш телефон]. [ваш вопрос]" 
+                           class="btn" 
+                           style="width: 100%; padding: 15px; font-size: 1.1rem; margin-top: 15px; text-align: center;">
+                            <i class="fas fa-envelope"></i> Написать на почту
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="map-section">
+                    <div class="section-title">
+                        <h2>Как нас найти</h2>
+                        <p>Мы находимся в центре Костромы, до нас легко добраться на любом транспорте</p>
+                    </div>
+                    
+                    <div class="map-container">
+                        <!-- Яндекс Карта -->
+                        <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A6737c664604f4f6be0d14c9bd8549903697a8274041bc9d2e647d2c52a239ab2&amp;width=100%&amp;height=450&amp;lang=ru_RU&amp;scroll=true"></script>
+                    </div>
+                </div>
+                
+                <div class="telegram-section">
+                    <div class="section-title">
+                        <h2>Наш Телеграм канал</h2>
+                        <p>Подписывайтесь, чтобы быть в курсе новинок и акций</p>
+                    </div>
+                    
+                    <div class="telegram-card">
+                        <i class="fab fa-telegram"></i>
+                        <h3>@santehnika_kostroma</h3>
+                        <p>В нашем Телеграм канале вы найдете фотографии реальных товаров, видео обзоры, акции и специальные предложения. Более 4000 позиций сантехники в наличии!</p>
+                        <a href="https://t.me/santehnika_kostroma" target="_blank" class="btn" style="background-color: #0088cc; color: white; border-color: #0088cc;">
+                            <i class="fab fa-telegram"></i> Перейти в Телеграм
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>САНТЕХНИКА</h3>
+                    <p>Магазин сантехники в Костроме. Более 4000 позиций. Работаем с 2006 года.</p>
+                    <div class="footer-contact-info">
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>г. Кострома, Магистральная улица, дом 43, 156011</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+7 (915) 901-38-01</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>slavalaguska@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="catalog.html#shower">Душевые системы</a></li>
+                        <li><a href="catalog.html#toilets">Унитазы и биде</a></li>
+                        <li><a href="catalog.html#baths">Ванны и раковины</a></li>
+                        <li><a href="catalog.html#faucets">Смесители и краны</a></li>
+                        <li><a href="catalog.html#heaters">Водонагреватели</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Режим работы</h3>
+                    <ul>
+                        <li>Понедельник - Пятница: 9:00 - 18:00</li>
+                        <li>Суббота: 9:00 - 17:00</li>
+                        <li>Воскресенье: 10:00 - 16:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Страницы</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="portfolio.html" class="active">Портфолио</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                    
+                    <div class="social-links">
+                        <a href="https://t.me/santehnika_kostroma" target="_blank" title="Телеграм">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2006-2023 "САНТЕХНИКА". Магазин сантехники в Костроме. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

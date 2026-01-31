@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>САНТЕХНИКА - Каталог товаров</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Дополнительные стили для каталога */
+        .catalog-page {
+            padding: 80px 0;
+        }
+        
+        .catalog-filters {
+            background-color: #f5f9ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-top: 4px solid #1a73e8;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-group h3 {
+            font-size: 18px;
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 100, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #1a73e8;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 100, 0.1);
+        }
+        
+        .product-image {
+            height: 220px;
+            background-color: #f5f9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a73e8;
+            font-size: 60px;
+            padding: 20px;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            color: #1a73e8;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+            height: 45px;
+            overflow: hidden;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            height: 60px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        
+        .catalog-categories {
+            margin-bottom: 50px;
+        }
+        
+        .category-section {
+            margin-bottom: 60px;
+        }
+        
+        .category-section h2 {
+            font-size: 28px;
+            color: #1a73e8;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f5f9ff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+        }
+        
+        .page-btn:hover, .page-btn.active {
+            background-color: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-faucet"></i>
+                </div>
+                <div class="logo-text">САНТЕХНИКА</div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="portfolio.html" class="active">Портфолио</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="phone">
+                <div class="phone-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div>+7 (4942) 123-45-67</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Каталог товаров</h1>
+                <div class="breadcrumbs">
+                    <a href="index.html">Главная</a>
+                    <span>/</span>
+                    <span>Каталог</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Page Content -->
+        <section class="catalog-page">
+            <div class="container">
+                <!-- Фильтры -->
+                <div class="catalog-filters">
+                    <div class="filter-group">
+                        <h3>Категория</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn active" data-filter="all">Все товары</button>
+                            <button class="filter-btn" data-filter="shower">Душевые системы</button>
+                            <button class="filter-btn" data-filter="toilets">Унитазы и биде</button>
+                            <button class="filter-btn" data-filter="baths">Ванны и раковины</button>
+                            <button class="filter-btn" data-filter="faucets">Смесители и краны</button>
+                            <button class="filter-btn" data-filter="heaters">Водонагреватели</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Цена</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn" data-price="all">Все цены</button>
+                            <button class="filter-btn" data-price="0-5000">До 5 000 ₽</button>
+                            <button class="filter-btn" data-price="5000-15000">5 000 - 15 000 ₽</button>
+                            <button class="filter-btn" data-price="15000-30000">15 000 - 30 000 ₽</button>
+                            <button class="filter-btn" data-price="30000+">От 30 000 ₽</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h3>Бренд</h3>
+                        <div class="filter-options">
+                            <button class="filter-btn" data-brand="all">Все бренды</button>
+                            <button class="filter-btn" data-brand="grohe">Grohe</button>
+                            <button class="filter-btn" data-brand="hansgrohe">Hansgrohe</button>
+                            <button class="filter-btn" data-brand="vitra">Vitra</button>
+                            <button class="filter-btn" data-brand="ideal">Ideal Standard</button>
+                            <button class="filter-btn" data-brand="rosa">Rosa</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Категории товаров -->
+                <div class="catalog-categories">
+                    <!-- Душевые системы -->
+                    <div class="category-section" id="shower">
+                        <h2>Душевые системы</h2>
+                        <div class="products-grid">
+                            <!-- Товар 1 -->
+                            <div class="product-card" data-category="shower" data-price="25000" data-brand="grohe">
+                                <div class="product-image">
+                                    <i class="fas fa-shower"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Душевая система</div>
+                                    <h3 class="product-title">Душевая система Grohe Euphoria 260</h3>
+                                    <p class="product-description">Термостатический смеситель, верхний душ, ручной душ, система быстрого монтажа</p>
+                                    <div class="product-price">24 990 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 2 -->
+                            <div class="product-card" data-category="shower" data-price="18500" data-brand="hansgrohe">
+                                <div class="product-image">
+                                    <i class="fas fa-shower"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Душевая система</div>
+                                    <h3 class="product-title">Душевая панель Hansgrohe Raindance</h3>
+                                    <p class="product-description">3 функции: дождь, массаж, тропический душ. Хромированное покрытие</p>
+                                    <div class="product-price">18 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 3 -->
+                            <div class="product-card" data-category="shower" data-price="12500" data-brand="rosa">
+                                <div class="product-image">
+                                    <i class="fas fa-shower"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Душевая кабина</div>
+                                    <h3 class="product-title">Душевая кабина Rosa 90x90 угловая</h3>
+                                    <p class="product-description">Угловая конструкция, раздвижные двери, поддон 90x90 см, хромированная фурнитура</p>
+                                    <div class="product-price">12 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 4 -->
+                            <div class="product-card" data-category="shower" data-price="8900" data-brand="rosa">
+                                <div class="product-image">
+                                    <i class="fas fa-shower"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Душевой поддон</div>
+                                    <h3 class="product-title">Душевой поддон Rosa 80x80</h3>
+                                    <p class="product-description">Квадратный поддон 80x80 см, высота 15 см, цвет белый, материал акрил</p>
+                                    <div class="product-price">8 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Унитазы и биде -->
+                    <div class="category-section" id="toilets">
+                        <h2>Унитазы и биде</h2>
+                        <div class="products-grid">
+                            <!-- Товар 1 -->
+                            <div class="product-card" data-category="toilets" data-price="18900" data-brand="vitra">
+                                <div class="product-image">
+                                    <i class="fas fa-toilet"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Унитаз подвесной</div>
+                                    <h3 class="product-title">Унитаз подвесной Vitra Clean</h3>
+                                    <p class="product-description">С системой антивсплеск, микролифт, горизонтальный выпуск, безободковый</p>
+                                    <div class="product-price">18 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 2 -->
+                            <div class="product-card" data-category="toilets" data-price="12500" data-brand="ideal">
+                                <div class="product-image">
+                                    <i class="fas fa-toilet"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Унитаз напольный</div>
+                                    <h3 class="product-title">Унитаз напольный Ideal Standart</h3>
+                                    <p class="product-description">Компакт, косой выпуск, система кругового смыва, сиденье в комплекте</p>
+                                    <div class="product-price">12 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 3 -->
+                            <div class="product-card" data-category="toilets" data-price="14500" data-brand="vitra">
+                                <div class="product-image">
+                                    <i class="fas fa-toilet"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Биде</div>
+                                    <h3 class="product-title">Биде Vitra Standart</h3>
+                                    <p class="product-description">Напольное, смеситель в комплекте, перелив, аэратор, цвет белый</p>
+                                    <div class="product-price">14 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 4 -->
+                            <div class="product-card" data-category="toilets" data-price="32000" data-brand="grohe">
+                                <div class="product-image">
+                                    <i class="fas fa-toilet"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Инсталляция</div>
+                                    <h3 class="product-title">Инсталляция Grohe Rapid SL</h3>
+                                    <p class="product-description">Для подвесного унитаза, рамы скрытого монтажа, регулируемая высота</p>
+                                    <div class="product-price">32 000 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ванны и раковины -->
+                    <div class="category-section" id="baths">
+                        <h2>Ванны и раковины</h2>
+                        <div class="products-grid">
+                            <!-- Товар 1 -->
+                            <div class="product-card" data-category="baths" data-price="28900" data-brand="rosa">
+                                <div class="product-image">
+                                    <i class="fas fa-bath"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Акриловая ванна</div>
+                                    <h3 class="product-title">Ванна акриловая Rosa 170x70</h3>
+                                    <p class="product-description">Прямоугольная, с антискользящим дном, цвет белый, толщина акрила 5 мм</p>
+                                    <div class="product-price">28 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 2 -->
+                            <div class="product-card" data-category="baths" data-price="42500" data-brand="ideal">
+                                <div class="product-image">
+                                    <i class="fas fa-bath"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Чугунная ванна</div>
+                                    <h3 class="product-title">Ванна чугунная Ideal Standart 170x70</h3>
+                                    <p class="product-description">Эмалированная, с антискользящим дном, цвет белый, вес 120 кг</p>
+                                    <div class="product-price">42 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 3 -->
+                            <div class="product-card" data-category="baths" data-price="12500" data-brand="vitra">
+                                <div class="product-image">
+                                    <i class="fas fa-sink"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Раковина</div>
+                                    <h3 class="product-title">Раковина накладная Vitra 60 см</h3>
+                                    <p class="product-description">Керамическая, с отверстием под смеситель, цвет белый, глянцевая поверхность</p>
+                                    <div class="product-price">12 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 4 -->
+                            <div class="product-card" data-category="baths" data-price="18900" data-brand="rosa">
+                                <div class="product-image">
+                                    <i class="fas fa-sink"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Тумба с раковиной</div>
+                                    <h3 class="product-title">Тумба с раковиной Rosa 80 см</h3>
+                                    <p class="product-description">Две распашные дверцы, материал МДФ, цвет белый, раковина в комплекте</p>
+                                    <div class="product-price">18 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Смесители и краны -->
+                    <div class="category-section" id="faucets">
+                        <h2>Смесители и краны</h2>
+                        <div class="products-grid">
+                            <!-- Товар 1 -->
+                            <div class="product-card" data-category="faucets" data-price="8900" data-brand="grohe">
+                                <div class="product-image">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Смеситель для раковины</div>
+                                    <h3 class="product-title">Смеситель Grohe Bau Cosmopolitan</h3>
+                                    <p class="product-description">Для раковины, однорычажный, аэратор, поворотный излив, хромированный</p>
+                                    <div class="product-price">8 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 2 -->
+                            <div class="product-card" data-category="faucets" data-price="12500" data-brand="hansgrohe">
+                                <div class="product-image">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Смеситель для ванны</div>
+                                    <h3 class="product-title">Смеситель Hansgrohe Focus</h3>
+                                    <p class="product-description">Для ванны, термостатический, защита от ожогов, хромированный</p>
+                                    <div class="product-price">12 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 3 -->
+                            <div class="product-card" data-category="faucets" data-price="6500" data-brand="rosa">
+                                <div class="product-image">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Кухонный смеситель</div>
+                                    <h3 class="product-title">Смеситель кухонный Rosa с вытяжным душем</h3>
+                                    <p class="product-description">Однорычажный, вытяжной душ, поворотный излив 360°, хромированный</p>
+                                    <div class="product-price">6 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 4 -->
+                            <div class="product-card" data-category="faucets" data-price="4500" data-brand="rosa">
+                                <div class="product-image">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Смеситель для биде</div>
+                                    <h3 class="product-title">Смеситель для биде Rosa с гигиеническим душем</h3>
+                                    <p class="product-description">С гигиеническим душем, керамический картридж, хромированный</p>
+                                    <div class="product-price">4 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Водонагреватели -->
+                    <div class="category-section" id="heaters">
+                        <h2>Водонагреватели</h2>
+                        <div class="products-grid">
+                            <!-- Товар 1 -->
+                            <div class="product-card" data-category="heaters" data-price="18900" data-brand="electrolux">
+                                <div class="product-image">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Накопительный водонагреватель</div>
+                                    <h3 class="product-title">Бойлер Electrolux EWH 80 Royal</h3>
+                                    <p class="product-description">80 литров, мощность 1.5 кВт, сухой ТЭН, защита от перегрева, пульт ДУ</p>
+                                    <div class="product-price">18 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 2 -->
+                            <div class="product-card" data-category="heaters" data-price="12500" data-brand="thermex">
+                                <div class="product-image">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Накопительный водонагреватель</div>
+                                    <h3 class="product-title">Бойлер Thermex Flat Plus IF 50V</h3>
+                                    <p class="product-description">50 литров, плоский корпус, мощность 1.5 кВт, сухой ТЭН, защита от коррозии</p>
+                                    <div class="product-price">12 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 3 -->
+                            <div class="product-card" data-category="heaters" data-price="8900" data-brand="stiebel">
+                                <div class="product-image">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Проточный водонагреватель</div>
+                                    <h3 class="product-title">Водонагреватель Stiebel Eltron DHC-E 8</h3>
+                                    <p class="product-description">Проточный, мощность 8 кВт, давление до 10 бар, степень защиты IP25</p>
+                                    <div class="product-price">8 900 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Товар 4 -->
+                            <div class="product-card" data-category="heaters" data-price="21500" data-brand="ariston">
+                                <div class="product-image">
+                                    <i class="fas fa-fire"></i>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Накопительный водонагреватель</div>
+                                    <h3 class="product-title">Бойлер Ariston ABS VLS EVO PW 100</h3>
+                                    <p class="product-description">100 литров, мощность 2.5 кВт, сухой ТЭН, защита от накипи, пульт ДУ</p>
+                                    <div class="product-price">21 500 ₽</div>
+                                    <div class="product-actions">
+                                        <a href="#" class="btn btn-blue btn-small">Подробнее</a>
+                                        <a href="contacts.html" class="btn btn-small">Заказать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Пагинация -->
+                <div class="pagination">
+                    <a href="#" class="page-btn"><i class="fas fa-chevron-left"></i></a>
+                    <a href="#" class="page-btn active">1</a>
+                    <a href="#" class="page-btn">2</a>
+                    <a href="#" class="page-btn">3</a>
+                    <a href="#" class="page-btn">4</a>
+                    <a href="#" class="page-btn"><i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>САНТЕХНИКА</h3>
+                    <p>Магазин сантехники в Костроме. Широкий ассортимент, доставка, установка, гарантия.</p>
+                    <div class="footer-contact-info" style="margin-top: 20px;">
+                        <div class="footer-contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>г. Кострома, Магистральная улица, дом 43, 156011</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+7 (4942) 123-45-67</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@santehnika-kostroma.ru</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="portfolio.html" class="active">Портфолио</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Режим работы</h3>
+                    <ul>
+                        <li>Понедельник - Пятница: 9:00 - 18:00</li>
+                        <li>Суббота: 9:00 - 17:00</li>
+                        <li>Воскресенье: 10:00 - 16:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Страницы</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                    </ul>
+                    
+                    <div style="margin-top: 20px;">
+                        <h3>Мы в соцсетях</h3>
+                        <div style="display: flex; gap: 15px; margin-top: 10px;">
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-vk"></i></a>
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-telegram"></i></a>
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 "САНТЕХНИКА". Магазин сантехники в Костроме. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Фильтрация товаров в каталоге
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Удаляем активный класс у всех кнопок в этой группе
+                const filterGroup = this.closest('.filter-group');
+                filterGroup.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Добавляем активный класс текущей кнопке
+                this.classList.add('active');
+                
+                // Применяем фильтры
+                applyFilters();
+            });
+        });
+        
+        function applyFilters() {
+            const categoryFilter = document.querySelector('.filter-btn[data-filter].active').dataset.filter;
+            const priceFilter = document.querySelector('.filter-btn[data-price].active').dataset.price;
+            const brandFilter = document.querySelector('.filter-btn[data-brand].active').dataset.brand;
+            
+            document.querySelectorAll('.product-card').forEach(card => {
+                const category = card.dataset.category;
+                const price = parseInt(card.dataset.price);
+                const brand = card.dataset.brand;
+                
+                let showCard = true;
+                
+                // Фильтр по категории
+                if (categoryFilter !== 'all' && category !== categoryFilter) {
+                    showCard = false;
+                }
+                
+                // Фильтр по цене
+                if (priceFilter !== 'all') {
+                    if (priceFilter === '0-5000' && (price < 0 || price > 5000)) showCard = false;
+                    if (priceFilter === '5000-15000' && (price < 5000 || price > 15000)) showCard = false;
+                    if (priceFilter === '15000-30000' && (price < 15000 || price > 30000)) showCard = false;
+                    if (priceFilter === '30000+' && price < 30000) showCard = false;
+                }
+                
+                // Фильтр по бренду
+                if (brandFilter !== 'all' && brand !== brandFilter) {
+                    showCard = false;
+                }
+                
+                // Показываем или скрываем карточку
+                if (showCard) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
